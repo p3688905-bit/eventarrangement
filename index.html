@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專業編劇指南：劇本寫作中的「事件安排」全攻略</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cinematic: {
+                            dark: '#0f172a',
+                            panel: '#1e293b',
+                            gold: '#fbbf24',
+                            text: '#cbd5e1',
+                            accent: '#38bdf8',
+                            red: '#ef4444',
+                            green: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        mono: ['"Courier New"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #0f172a; color: #cbd5e1; }
+        h1, h2, h3, h4, h5 { font-family: 'Noto Serif TC', serif; color: #f8fafc; }
+        
+        .flip-card { background-color: transparent; perspective: 1000px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 0.5rem; padding: 1.5rem; }
+        .flip-card-front { background-color: #1e293b; border-top: 4px solid #fbbf24; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .flip-card-back { background-color: #fbbf24; color: #0f172a; transform: rotateY(180deg); overflow-y: auto; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .typewriter-cursor::after { content: '|'; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        textarea { resize: vertical; }
+        
+        /* 時間軸樣式 */
+        .timeline-line {
+            position: absolute;
+            left: 1.5rem;
+            top: 2rem;
+            bottom: 2rem;
+            width: 2px;
+            background-color: #475569;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col md:flex-row min-h-screen">
+
+    <!-- 側邊導覽列 -->
+    <nav class="w-full md:w-64 bg-cinematic-panel flex-shrink-0 md:h-screen md:sticky top-0 overflow-y-auto border-r border-gray-700 z-50 shadow-xl">
+        <div class="p-6">
+            <h2 class="text-2xl font-bold text-cinematic-gold mb-2 typewriter-cursor">Writers' Room</h2>
+            <p class="text-sm text-gray-400 mb-6">事件安排全攻略</p>
+            <ul class="space-y-3 text-sm font-medium">
+                <li><a href="#intro" class="block hover:text-white transition-colors">簡介：歡迎來到編劇室</a></li>
+                <li><a href="#part1" class="block hover:text-white transition-colors">1. 核心定義：什麼是事件？</a></li>
+                <li><a href="#part2" class="block hover:text-white transition-colors">2. 黃金三法則</a></li>
+                <li><a href="#part3" class="block hover:text-white transition-colors">3. 微觀結構：場景設計</a></li>
+                <li><a href="#part4" class="block hover:text-white transition-colors">4. 宏觀結構：三幕與五幕解析</a></li>
+                <li><a href="#part5" class="block hover:text-white transition-colors">5. 內在與外在交織</a></li>
+                <li><a href="#part6" class="block hover:text-white transition-colors">6. 業界工具與避坑指南</a></li>
+                <li><a href="#part7" class="block hover:text-white transition-colors">7. 經典案例深度拆解</a></li>
+                <li><a href="#part8" class="block text-cinematic-gold hover:text-yellow-300 transition-colors mt-4 pt-4 border-t border-gray-600 font-bold">8. 實戰：劇本醫生模擬器</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow bg-cinematic-dark text-cinematic-text pb-20 overflow-x-hidden">
+        
+        <!-- Hero Section -->
+        <header id="intro" class="relative pt-20 pb-16 px-6 md:px-12 lg:px-24 border-b border-gray-800">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(#fbbf24 1px, transparent 1px); background-size: 20px 20px;"></div>
+            <div class="max-w-4xl mx-auto relative z-10">
+                <span class="inline-block py-1 px-3 rounded-full bg-yellow-500/10 text-cinematic-gold text-xs font-bold tracking-wider mb-4 border border-yellow-500/20">MASTERCLASS</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">專業編劇指南：<br><span class="text-cinematic-gold">「事件安排」</span>全攻略</h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl leading-relaxed">
+                    在影視工業裡，我們評估劇本好壞，往往不是看台詞有多華麗，而是看「事件安排」是否精準、緊湊且扣人心弦。事件是推動劇情的引擎，是逼迫角色展現本質的試金石。
+                </p>
+            </div>
+        </header>
+
+        <div class="max-w-4xl mx-auto px-6 md:px-12 py-12 space-y-24">
+
+            <!-- Part 1 -->
+            <section id="part1" class="scroll-mt-10">
+                <h2 class="text-3xl font-bold mb-8 flex items-center"><span class="text-cinematic-gold mr-3">01</span> 核心定義：什麼才是劇本級別的「事件」？</h2>
+                <div class="prose prose-invert prose-lg max-w-none">
+                    <p>在日常生活中，「喝咖啡」是一件事。但在劇本裡，<strong>「喝咖啡」通常不叫事件，只叫「動作」或「情境」</strong>。</p>
+                    <p>羅伯特·麥基（Robert McKee）在《故事》中提過一個核心概念：<strong>一個故事事件，必須創造出人物生活情境中「價值極性」的轉變。</strong> 也就是說，事件發生前後，主角的處境必須從某個狀態變成相反的狀態（正負極轉換）。</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-8">
+                        <div class="bg-red-900/20 border border-red-500/30 p-6 rounded-lg">
+                            <h3 class="text-red-400 font-bold mb-2 flex items-center"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> 非事件（冗餘戲）</h3>
+                            <p class="text-gray-300">男主角在咖啡廳喝咖啡，看著窗外發呆。</p>
+                            <div class="mt-4 text-sm text-red-300 bg-red-900/40 p-2 rounded">結果：處境毫無改變。</div>
+                        </div>
+                        <div class="bg-green-900/20 border border-green-500/30 p-6 rounded-lg">
+                            <h3 class="text-green-400 font-bold mb-2 flex items-center"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 有效事件（價值轉變）</h3>
+                            <p class="text-gray-300">男主角在咖啡廳喝咖啡，突然一個陌生女人把一個血淋淋的牛皮紙袋塞給他，然後轉身衝出門外被車撞死。</p>
+                            <div class="mt-4 text-sm text-green-300 bg-green-900/40 p-2 rounded">結果：處境從「安全」轉為「危險」。</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2 -->
+            <section id="part2" class="scroll-mt-10">
+                <h2 class="text-3xl font-bold mb-4 flex items-center"><span class="text-cinematic-gold mr-3">02</span> 事件安排的「黃金三法則」</h2>
+                <p class="mb-8 text-gray-400">在編排事件的先後順序時，請將以下三個法則刺在你的鍵盤上。（請將游標移至卡片上翻轉檢視詳細內容）</p>
+                
+                <div class="grid md:grid-cols-3 gap-6 h-80">
+                    <div class="flip-card group h-full">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-4xl mb-4">🔗</span>
+                                <h3 class="text-xl font-bold text-white">法則一：因果法則</h3>
+                                <p class="text-sm text-gray-400 mt-2">拒絕「然後」，擁抱「但是/所以」</p>
+                            </div>
+                            <div class="flip-card-back text-left">
+                                <h4 class="font-bold border-b border-yellow-700 pb-2 mb-2">情節的咬合力</h4>
+                                <p class="text-sm mb-2">如果大綱是用「然後...然後...」連接的，那會變成流水帳。好的安排必須是「因為/所以...」或「但是...」。</p>
+                                <p class="text-xs text-red-900 font-bold mt-2">❌ 壞示範：他去搶銀行，然後回家吃飯，然後被抓。</p>
+                                <p class="text-xs text-green-900 font-bold mt-1">✅ 好示範：他去搶銀行，【但是】運鈔車提早到，【所以】挾持人質逃跑...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card group h-full">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-4xl mb-4">📈</span>
+                                <h3 class="text-xl font-bold text-white">法則二：階梯法則</h3>
+                                <p class="text-sm text-gray-400 mt-2">衝突必須不斷升級</p>
+                            </div>
+                            <div class="flip-card-back text-left">
+                                <h4 class="font-bold border-b border-yellow-700 pb-2 mb-2">加大賭注 (Stakes)</h4>
+                                <ul class="text-sm space-y-2 list-disc pl-4">
+                                    <li><strong>階段 1：</strong> 威脅面子或小確幸。</li>
+                                    <li><strong>階段 2：</strong> 威脅財產或人際關係。</li>
+                                    <li><strong>階段 3：</strong> 威脅生命或核心價值。</li>
+                                </ul>
+                                <p class="text-xs font-bold mt-4">失去的東西不夠痛，觀眾就不會緊張！</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card group h-full">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-4xl mb-4">⚖️</span>
+                                <h3 class="text-xl font-bold text-white">法則三：人物法則</h3>
+                                <p class="text-sm text-gray-400 mt-2">事件是逼迫角色做選擇的工具</p>
+                            </div>
+                            <div class="flip-card-back text-left">
+                                <h4 class="font-bold border-b border-yellow-700 pb-2 mb-2">事件逼出性格</h4>
+                                <p class="text-sm">不要用對白告訴觀眾「男主是好人」，請安排一個兩難事件。</p>
+                                <p class="text-xs mt-2 bg-yellow-600/20 p-2 rounded border border-yellow-600">男主趕著去面試拯救破產的工作，但在路上遇到心臟病發的老人。</p>
+                                <p class="text-xs font-bold mt-2">極限壓力下的「選擇」，才是真正的性格。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 3 -->
+            <section id="part3" class="scroll-mt-10">
+                <h2 class="text-3xl font-bold mb-8 flex items-center"><span class="text-cinematic-gold mr-3">03</span> 微觀結構：把每一個「場景」當作迷你劇本</h2>
+                <div class="relative border-l border-gray-600 ml-3 pl-6 space-y-6">
+                    <div class="relative"><div class="absolute -left-8 bg-cinematic-gold text-cinematic-dark w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">1</div><h4 class="text-xl font-bold text-white">場景目標（Goal）</h4><p class="text-gray-400">主角走進這個房間，想要什麼？</p></div>
+                    <div class="relative"><div class="absolute -left-8 bg-gray-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">2</div><h4 class="text-xl font-bold text-white">遭遇阻礙（Obstacle）</h4><p class="text-gray-400">誰或什麼東西阻止了他？</p></div>
+                    <div class="relative"><div class="absolute -left-8 bg-gray-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">3</div><h4 class="text-xl font-bold text-white">戰術與行動（Action）</h4><p class="text-gray-400">主角怎麼應對？</p></div>
+                    <div class="relative"><div class="absolute -left-[33px] bg-cinematic-dark border-2 border-red-500 w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm text-red-500">4</div><h4 class="text-xl font-bold text-red-400">突轉/意外（Reversal）</h4><p class="text-gray-400">行動產生了意想不到的結果。</p></div>
+                    <div class="relative"><div class="absolute -left-8 bg-gray-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">5</div><h4 class="text-xl font-bold text-white">新的困境（New Dilemma）</h4><p class="text-gray-400">帶著比進房間前「更糟」的狀態離開，推動下一個場景。</p></div>
+                </div>
+            </section>
+
+            <!-- Part 4：宏觀結構 -->
+            <section id="part4" class="scroll-mt-10">
+                <h2 class="text-3xl font-bold mb-6 flex items-center"><span class="text-cinematic-gold mr-3">04</span> 宏觀結構：三幕與五幕劇節拍</h2>
+                <p class="text-gray-400 mb-8">將事件放在對的時間點，才能產生最大的戲劇張力。好萊塢標準的三幕劇結構與進階的五幕劇結構本質上就是幾次重大事件的交響樂。</p>
+                
+                <div class="relative pl-8 md:pl-0">
+                    <div class="hidden md:block absolute left-[50%] top-0 bottom-0 w-1 bg-gray-700 -translate-x-1/2"></div>
+                    <div class="md:hidden absolute left-4 top-0 bottom-0 w-1 bg-gray-700"></div>
+
+                    <!-- 第一幕 -->
+                    <div class="relative mb-12 md:flex md:justify-between md:items-center">
+                        <div class="md:w-[45%] md:text-right pr-8 mb-4 md:mb-0 relative">
+                            <h3 class="text-2xl font-bold text-blue-400 mb-2">第一幕：建置 (Act I)</h3>
+                            <p class="text-gray-400 text-sm">佔全劇約 25%。建立主角原本的生活狀態。</p>
+                        </div>
+                        <div class="absolute left-[-1.3rem] top-1 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-8 h-8 bg-blue-500 rounded-full border-4 border-cinematic-dark z-10 flex items-center justify-center shadow-[0_0_10px_rgba(59,130,246,0.5)]">
+                            <span class="text-white text-xs font-bold">1</span>
+                        </div>
+                        <div class="md:w-[45%] md:pl-8">
+                            <div class="bg-gray-800 p-5 rounded-xl border border-blue-900/50">
+                                <h4 class="font-bold text-white mb-1">⚡ 觸發事件 (Inciting Incident)</h4>
+                                <p class="text-sm text-gray-300">徹底打破主角日常平衡的事件。迫使主角離開舒適圈。（例如：收到霍格華茲的入學信 / 駭客任務中的紅藍藥丸）</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第二幕 -->
+                    <div class="relative mb-12 md:flex md:justify-between md:items-center flex-row-reverse">
+                        <div class="md:w-[45%] md:pl-8 mb-4 md:mb-0 relative">
+                            <h3 class="text-2xl font-bold text-purple-400 mb-2">第二幕：對抗 (Act II)</h3>
+                            <p class="text-gray-400 text-sm">佔全劇約 50%。主角踏入新世界，遇到重重阻礙。</p>
+                        </div>
+                        <div class="absolute left-[-1.3rem] top-1 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-8 h-8 bg-purple-500 rounded-full border-4 border-cinematic-dark z-10 flex items-center justify-center shadow-[0_0_10px_rgba(168,85,247,0.5)]">
+                            <span class="text-white text-xs font-bold">2</span>
+                        </div>
+                        <div class="md:w-[45%] md:pr-8 md:text-right">
+                            <div class="bg-gray-800 p-5 rounded-xl border border-purple-900/50 mb-4 text-left md:text-right">
+                                <h4 class="font-bold text-white mb-1">🎯 中間點 (Midpoint)</h4>
+                                <p class="text-sm text-gray-300">故事進行到一半時的重大轉折。主角通常獲得「假勝利」或遭遇「假失敗」，賭注從此急劇升高，無法回頭。</p>
+                            </div>
+                            <div class="bg-gray-800 p-5 rounded-xl border border-red-900/50 text-left md:text-right">
+                                <h4 class="font-bold text-red-400 mb-1">🌑 靈魂黑夜 (All is Lost)</h4>
+                                <p class="text-sm text-gray-300">第二幕結尾。主角失去了導師、武器或希望。降至最低谷，面臨「象徵性的死亡」。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第三幕 -->
+                    <div class="relative md:flex md:justify-between md:items-center">
+                        <div class="md:w-[45%] md:text-right pr-8 mb-4 md:mb-0 relative">
+                            <h3 class="text-2xl font-bold text-cinematic-gold mb-2">第三幕：解決 (Act III)</h3>
+                            <p class="text-gray-400 text-sm">佔全劇約 25%。主角頓悟，帶著新的認知展開終極對決。</p>
+                        </div>
+                        <div class="absolute left-[-1.3rem] top-1 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-8 h-8 bg-yellow-500 rounded-full border-4 border-cinematic-dark z-10 flex items-center justify-center shadow-[0_0_10px_rgba(251,191,36,0.5)]">
+                            <span class="text-black text-xs font-bold">3</span>
+                        </div>
+                        <div class="md:w-[45%] md:pl-8">
+                            <div class="bg-gray-800 p-5 rounded-xl border border-yellow-700/50">
+                                <h4 class="font-bold text-white mb-1">⚔️ 高潮 (Climax)</h4>
+                                <p class="text-sm text-gray-300">最大的衝突爆發。主角必須運用他在整個旅程中學到的教訓（克服內在缺陷），才能擊敗反派或達成最終目標。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 五幕劇結構 (新增) -->
+                <div class="mt-20 pt-12 border-t border-gray-700">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center text-white"><span class="text-cinematic-accent mr-3">✦</span> 進階結構：五幕劇 (Five-Act Structure)</h3>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        相較於三幕劇，五幕劇將第二幕（發展）和第三幕（結局）做了更精細的切割，特別適合長篇小說、劇情類影集（Drama）或史詩電影。它類似經典的「弗雷塔格金字塔」。
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Act 1 -->
+                        <div class="bg-gray-800/40 p-6 rounded-xl border-l-4 border-blue-500 hover:bg-gray-800/60 transition-colors">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-bold text-blue-400">第一幕：佈局與介紹 <span class="text-sm font-normal text-gray-400 ml-2">(0% - 10%)</span></h4>
+                            </div>
+                            <p class="text-sm text-gray-300 mb-4 font-bold">核心任務：建立主角的日常世界、核心缺陷，並打破現狀，迫使主角面臨選擇。</p>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-400">
+                                <div><strong class="text-gray-200">1. 開場畫面：</strong>吸引注意力，暗示主題。</div>
+                                <div><strong class="text-gray-200">2. 建立日常：</strong>展示不完美日常，確立 Want/Need。</div>
+                                <div><strong class="text-gray-200">3. 引發事件：</strong>突發事件打破平衡。</div>
+                                <div><strong class="text-gray-200">4. 第一幕轉折：</strong>主角做出決定，正式進入主線。</div>
+                            </div>
+                        </div>
+
+                        <!-- Act 2 -->
+                        <div class="bg-gray-800/40 p-6 rounded-xl border-l-4 border-purple-400 hover:bg-gray-800/60 transition-colors">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-bold text-purple-400">第二幕：上升行動與發展 <span class="text-sm font-normal text-gray-400 ml-2">(10% - 35%)</span></h4>
+                            </div>
+                            <p class="text-sm text-gray-300 mb-4 font-bold">核心任務：主角進入新世界，遇到初步阻礙，結識盟友/敵人。次要故事線展開。</p>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-400">
+                                <div><strong class="text-gray-200">5. 進入新世界：</strong>開始計畫，適應新規則。</div>
+                                <div><strong class="text-gray-200">6. 遊戲與考驗：</strong>一系列小挑戰，暴露內在缺陷。</div>
+                                <div><strong class="text-gray-200">7. 副線展開：</strong>帶入愛情/師徒線，承載主題。</div>
+                                <div><strong class="text-gray-200">8. 第二幕轉折：</strong>第一個重大挫折，危機升級。</div>
+                            </div>
+                        </div>
+
+                        <!-- Act 3 -->
+                        <div class="bg-gray-800/40 p-6 rounded-xl border-l-4 border-pink-500 hover:bg-gray-800/60 transition-colors">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-bold text-pink-500">第三幕：核心高潮與中點轉折 <span class="text-sm font-normal text-gray-400 ml-2">(35% - 60%)</span></h4>
+                            </div>
+                            <p class="text-sm text-gray-300 mb-4 font-bold">核心任務：故事的「拱心石」。主角處境發生不可逆的改變，壓力達最高點。</p>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-400">
+                                <div><strong class="text-gray-200">9. 逼近核心：</strong>朝最大目標前進，計畫看似即將成功。</div>
+                                <div><strong class="text-gray-200">10. 故事中點：</strong>偽勝利/失敗。無路可退，轉為主動。</div>
+                                <div class="md:col-span-2"><strong class="text-gray-200">11. 第三幕轉折：</strong>行動引發強烈反撲，主角陷入極大劣勢。</div>
+                            </div>
+                        </div>
+
+                        <!-- Act 4 -->
+                        <div class="bg-gray-800/40 p-6 rounded-xl border-l-4 border-red-500 hover:bg-gray-800/60 transition-colors">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-bold text-red-500">第四幕：下降行動與反撲 <span class="text-sm font-normal text-gray-400 ml-2">(60% - 85%)</span></h4>
+                            </div>
+                            <p class="text-sm text-gray-300 mb-4 font-bold">核心任務：局勢急轉直下。主角失去一切，被迫面對內心最深處恐懼。</p>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-400">
+                                <div><strong class="text-gray-200">12. 反派逼近：</strong>外在反派與內在缺陷夾擊，計畫崩潰。</div>
+                                <div><strong class="text-gray-200">13. 靈魂黑夜：</strong>最低谷，失去所有希望與武器。</div>
+                                <div class="md:col-span-2"><strong class="text-gray-200">14. 頓悟：</strong>透過副線啟發明白真正需求，找到破局關鍵。</div>
+                            </div>
+                        </div>
+
+                        <!-- Act 5 -->
+                        <div class="bg-gray-800/40 p-6 rounded-xl border-l-4 border-cinematic-gold hover:bg-gray-800/60 transition-colors">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-bold text-cinematic-gold">第五幕：結局與尾聲 <span class="text-sm font-normal text-gray-400 ml-2">(85% - 100%)</span></h4>
+                            </div>
+                            <p class="text-sm text-gray-300 mb-4 font-bold">核心任務：最終對決。主角帶著新覺悟解決問題，展示成長後的世界。</p>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-400">
+                                <div><strong class="text-gray-200">15. 重新集結：</strong>帶著頓悟回歸，制定最終計畫。</div>
+                                <div><strong class="text-gray-200">16. 最終決戰：</strong>最高潮。證明已改變並擊敗反派。</div>
+                                <div><strong class="text-gray-200">17. 塵埃落定：</strong>解決所有次要情節，交代去向。</div>
+                                <div><strong class="text-gray-200">18. 最終畫面：</strong>展示重生後的新日常，證明實質改變。</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 bg-gray-800/80 p-5 rounded-lg border border-gray-600">
+                        <h5 class="text-cinematic-gold font-bold mb-2 flex items-center">💡 實用技巧：五幕劇的「帳篷柱」</h5>
+                        <p class="text-sm text-gray-300 mb-2">在構思五幕劇時，先定下四個幕與幕之間的轉折點（Act Breaks），它們就像撐起故事的帳篷柱：</p>
+                        <ul class="text-sm text-gray-400 list-disc pl-5 space-y-1">
+                            <li><strong class="text-gray-200">第一幕尾：</strong>主角決定踏上旅程。</li>
+                            <li><strong class="text-gray-200">第二幕尾：</strong>事情變得複雜，面臨第一次重大挫折。</li>
+                            <li><strong class="text-gray-200">第三幕尾：</strong>中點大轉折，局勢完全失控。</li>
+                            <li><strong class="text-gray-200">第四幕尾：</strong>跌入谷底後的頓悟，準備最終決戰。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 5：內在與外在交織 -->
+            <section id="part5" class="scroll-mt-10">
+                <h2 class="text-3xl font-bold mb-6 flex items-center"><span class="text-cinematic-gold mr-3">05</span> 內在與外在的交織 (A/B 故事線)</h2>
+                <p class="text-gray-400 mb-8">好萊塢劇本的秘訣在於「雙線並行」。單純的打怪升級會讓人疲乏，角色必須在過程中獲得心靈的成長。</p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- A故事 -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-2xl border-t-4 border-blue-500 shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <span class="text-3xl mr-3">🎬</span>
+                            <h3 class="text-xl font-bold text-white">A 故事 (外部動作線)</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4 h-12">電影宣傳海報上寫的情節。是觀眾能「用眼睛看到」的事件與目標。</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 目標：拆除炸彈、贏得比賽、找回被綁架的女兒。</li>
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 驅動力：主角「想要 (Want)」的東西。</li>
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 類型：警匪、科幻、災難等。</li>
+                        </ul>
+                    </div>
+
+                    <!-- B故事 -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-2xl border-t-4 border-pink-500 shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <span class="text-3xl mr-3">❤️</span>
+                            <h3 class="text-xl font-bold text-white">B 故事 (內部情感線)</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4 h-12">角色的心路歷程。通常與愛情、親情、友情，或克服某種性格缺陷有關。</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 text-pink-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 目標：學會愛人、放下自負、克服創傷。</li>
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 text-pink-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 驅動力：主角「需要 (Need)」的東西。</li>
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 text-pink-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 特徵：推動角色弧線 (Character Arc)。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-yellow-900/30 border border-yellow-700/50 p-6 rounded-xl text-center">
+                    <h4 class="text-lg font-bold text-cinematic-gold mb-2">最高指導原則：交織與解脫</h4>
+                    <p class="text-gray-300">
+                        在第三幕的高潮，主角面臨最終危機時，<strong>他必須先解決 B故事（內在缺陷），才能贏得 A故事（外在勝利）。</strong><br>
+                        <span class="text-sm text-gray-400 mt-2 block">例如：冷酷無情的警探（B故事缺陷），必須學會信任搭檔（B故事解決），才能在槍戰中擊斃歹徒（A故事勝利）。</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Part 6：業界工具與避坑指南 -->
+            <section id="part6" class="scroll-mt-10">
+                <h2 class="text-3xl font-bold mb-6 flex items-center"><span class="text-cinematic-gold mr-3">06</span> 業界工具與避坑指南</h2>
+                
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-white mb-4 border-l-4 border-cinematic-accent pl-3">🛠️ 編劇室常用工具</h3>
+                    <div class="bg-gray-800 p-6 rounded-lg text-gray-300 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/3">
+                            <div class="bg-white p-3 rounded shadow-md transform rotate-2 mx-auto w-32 h-20 flex items-center justify-center text-black font-bold border-t-8 border-yellow-400">索引卡</div>
+                            <p class="text-center text-sm mt-4 text-gray-400">使用索引卡 (Index Cards) 或便利貼。一卡一事件，貼在白板上。這能讓你輕鬆檢視「階梯法則」，隨時抽換或調整事件順序。</p>
+                        </div>
+                        <div class="md:w-2/3 space-y-4 text-sm">
+                            <p><strong>Beat Sheet (節拍表)：</strong> 在動筆寫劇本前，先寫出 15 到 40 個核心節拍（事件）。如果你無法用一句話總結一個節拍，代表這個事件不夠清晰。</p>
+                            <p><strong>大綱 (Outline)：</strong> 將節拍擴寫成散文形式的故事大綱。許多好萊塢電影在寫下第一句「內景」前，大綱就已經反覆修改了幾十遍。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-red-400 mb-4 border-l-4 border-red-500 pl-3">⚠️ 新手編劇三大地雷</h3>
+                    <div class="space-y-4">
+                        <div class="bg-red-900/20 border border-red-900 p-4 rounded-lg flex items-start">
+                            <span class="text-2xl mr-4">🛸</span>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">地雷一：機械降神 (Deus Ex Machina)</h4>
+                                <p class="text-sm text-gray-400">主角陷入死局，結果突然天降隕石砸死反派，或是剛好路過一個神醫救了主角。<strong>破解法：</strong> 解藥或救援必須是主角自己透過前面的努力爭取來的，或者在第一幕就已經埋下伏筆。</p>
+                            </div>
+                        </div>
+                        <div class="bg-red-900/20 border border-red-900 p-4 rounded-lg flex items-start">
+                            <span class="text-2xl mr-4">🗣️</span>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">地雷二：只說不做 (Talking Heads)</h4>
+                                <p class="text-sm text-gray-400">讓兩個人坐在客廳沙發上，用對白把過去發生的重大事件「講」出來。<strong>破解法：</strong> 電影是視覺藝術。Show, don't tell（演給觀眾看，不要只用說的）。將背景故事轉化為當下正在發生的衝突事件。</p>
+                            </div>
+                        </div>
+                        <div class="bg-red-900/20 border border-red-900 p-4 rounded-lg flex items-start">
+                            <span class="text-2xl mr-4">📝</span>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">地雷三：流水帳情節 (Episodic)</h4>
+                                <p class="text-sm text-gray-400">場景與場景之間沒有因果關係。主角去超市，然後去打球，然後遇到反派。刪掉其中一場戲，對後面完全沒影響。<strong>破解法：</strong> 嚴格執行「法則一：因果法則」。每一個場景的結尾，都必須引發下一個場景的開始。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ⭐️ Part 7 經典案例深度拆解 -->
+            <section id="part7" class="scroll-mt-10">
+                <h2 class="text-3xl font-bold mb-4 flex items-center"><span class="text-cinematic-gold mr-3">07</span> 經典案例深度拆解</h2>
+                <p class="text-gray-400 mb-8">理論需要實踐的印證。讓我們拿三部神作開刀，用「編劇的X光眼」看看這些經典事件為何能把觀眾釘在座位上。</p>
+
+                <div class="space-y-12">
+                    
+                    <!-- 案例一：黑暗騎士 -->
+                    <div class="bg-cinematic-panel rounded-2xl overflow-hidden border border-gray-700 shadow-xl">
+                        <div class="bg-gradient-to-r from-gray-900 to-black p-6 border-b border-gray-700 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-2xl font-serif text-white uppercase tracking-widest">黑暗騎士 <span class="text-sm text-gray-400 normal-case ml-2">(The Dark Knight)</span></h3>
+                                <p class="text-cinematic-gold text-sm font-bold mt-1">事件焦點：極限壓力下的「道德兩難選擇」</p>
+                            </div>
+                            <div class="hidden md:block text-5xl">🦇</div>
+                        </div>
+                        <div class="p-6 md:p-8 space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700">
+                                    <h4 class="text-gray-400 text-sm font-bold mb-2">🎬 情境設定</h4>
+                                    <p class="text-gray-200">高譚市陷入混亂，小丑在兩艘逃生渡輪上安裝了炸彈。一艘載滿無辜市民，另一艘載滿重刑犯。</p>
+                                </div>
+                                <div class="bg-gray-800/50 p-5 rounded-xl border border-red-900/30">
+                                    <h4 class="text-red-400 text-sm font-bold mb-2">💥 核心事件 (The Event)</h4>
+                                    <p class="text-gray-200">小丑透過廣播宣布規則：每艘船上都有引爆另一艘船的遙控器。如果午夜前沒人按下按鈕，兩艘船都會被炸毀。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-900/20 p-4 rounded-lg flex items-center border border-blue-900">
+                                <span class="font-bold text-blue-400 min-w-[120px]">⚖️ 價值轉變：</span>
+                                <span class="text-gray-300">人性本惡（屈服於恐懼求生） ➔ 人性本善（選擇高尚的犧牲）</span>
+                            </div>
+
+                            <div class="border-t border-gray-700 pt-6">
+                                <h4 class="font-bold text-cinematic-accent mb-3 flex items-center"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg> 編劇室深度拆解</h4>
+                                <p class="text-gray-300 text-sm leading-relaxed mb-3">
+                                    這場戲之所以是影史經典，是因為它<strong>不僅僅是一個「動作危機」，而是一場「哲學辯論」的實體化</strong>。
+                                </p>
+                                <ul class="list-disc pl-5 text-gray-400 text-sm space-y-2">
+                                    <li><strong>完美的人物法則：</strong> 蝙蝠俠堅信高譚市民是善良的；小丑則認為所有人逼急了都是野獸。這個事件把背景人物（市民與囚犯）推到了選擇的十字路口，由他們的行動來宣判誰的信念才是對的。</li>
+                                    <li><strong>賭注的錯位：</strong> 小丑沒有拿槍指著主角，而是把道德枷鎖丟給了凡人。囚犯丟掉遙控器的瞬間，完成了一次震撼人心的價值觀逆轉。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 案例二：寄生上流 -->
+                    <div class="bg-cinematic-panel rounded-2xl overflow-hidden border border-gray-700 shadow-xl">
+                        <div class="bg-gradient-to-r from-green-900 to-black p-6 border-b border-gray-700 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-2xl font-serif text-white uppercase tracking-widest">寄生上流 <span class="text-sm text-gray-400 normal-case ml-2">(Parasite)</span></h3>
+                                <p class="text-cinematic-gold text-sm font-bold mt-1">事件焦點：徹底翻轉類型的「中間點突轉」</p>
+                            </div>
+                            <div class="hidden md:block text-5xl">🍑</div>
+                        </div>
+                        <div class="p-6 md:p-8 space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700">
+                                    <h4 class="text-gray-400 text-sm font-bold mb-2">🎬 情境設定</h4>
+                                    <p class="text-gray-200">窮困的金家一家四口成功用計趕走所有舊員工，全面「寄生」在富有的朴家。趁朴家去露營的暴雨之夜，金家在豪宅裡大肆慶祝，洋洋得意。</p>
+                                </div>
+                                <div class="bg-gray-800/50 p-5 rounded-xl border border-red-900/30">
+                                    <h4 class="text-red-400 text-sm font-bold mb-2">💥 核心事件 (The Event)</h4>
+                                    <p class="text-gray-200">門鈴突然響起。被辭退的舊管家冒著大雨回來，滿臉傷痕地哀求讓她去地下室拿「遺忘的東西」。地下室裡，藏著她躲避高利貸的丈夫。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-900/20 p-4 rounded-lg flex items-center border border-blue-900">
+                                <span class="font-bold text-blue-400 min-w-[120px]">⚖️ 價值轉變：</span>
+                                <span class="text-gray-300">完全掌控（喜劇/勝利） ➔ 絕對失控（驚悚/生死存亡）</span>
+                            </div>
+
+                            <div class="border-t border-gray-700 pt-6">
+                                <h4 class="font-bold text-cinematic-accent mb-3 flex items-center"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg> 編劇室深度拆解</h4>
+                                <p class="text-gray-300 text-sm leading-relaxed mb-3">
+                                    這個事件精準發生在電影 50% 的「中間點（Midpoint）」，它是劇本結構教學中的教科書級別示範。
+                                </p>
+                                <ul class="list-disc pl-5 text-gray-400 text-sm space-y-2">
+                                    <li><strong>改變電影類型：</strong> 門鈴響起之前，這是一部「黑色喜劇（騙子如何成功）」；地下室秘密揭曉後，電影瞬間變成「驚悚求生劇」。</li>
+                                    <li><strong>階梯法則的極致：</strong> 金家原本的阻礙只是「怕被雇主發現」；事件發生後，阻礙升級為「另一個寄生家庭的生死搏鬥」。他們從主動進攻的掠奪者，變成了被被動防守的困獸。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 案例三：玩具總動員 -->
+                    <div class="bg-cinematic-panel rounded-2xl overflow-hidden border border-gray-700 shadow-xl">
+                        <div class="bg-gradient-to-r from-blue-900 to-purple-900 p-6 border-b border-gray-700 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-2xl font-serif text-white uppercase tracking-widest">玩具總動員 <span class="text-sm text-gray-400 normal-case ml-2">(Toy Story)</span></h3>
+                                <p class="text-cinematic-gold text-sm font-bold mt-1">事件焦點：「A故事與B故事」的完美收束</p>
+                            </div>
+                            <div class="hidden md:block text-5xl">🚀</div>
+                        </div>
+                        <div class="p-6 md:p-8 space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700">
+                                    <h4 class="text-gray-400 text-sm font-bold mb-2">🎬 情境設定</h4>
+                                    <p class="text-gray-200">第三幕高潮。胡迪和巴斯被遺留在馬路上，前方的搬家卡車越開越遠（A故事危機）。他們身上唯一能利用的，是破壞狂阿薛綁在巴斯背上的沖天炮火箭。</p>
+                                </div>
+                                <div class="bg-gray-800/50 p-5 rounded-xl border border-red-900/30">
+                                    <h4 class="text-red-400 text-sm font-bold mb-2">💥 核心事件 (The Event)</h4>
+                                    <p class="text-gray-200">火柴熄滅了，無法點燃火箭。胡迪靈機一動，將巴斯頭盔上的玻璃面罩對準太陽，利用凸透鏡聚光原理點燃了火箭引線，兩人一飛沖天。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-900/20 p-4 rounded-lg flex items-center border border-blue-900">
+                                <span class="font-bold text-blue-400 min-w-[120px]">⚖️ 價值轉變：</span>
+                                <span class="text-gray-300">永遠被遺棄（失敗/嫉妒） ➔ 重回主人懷抱（成功/兄弟情）</span>
+                            </div>
+
+                            <div class="border-t border-gray-700 pt-6">
+                                <h4 class="font-bold text-cinematic-accent mb-3 flex items-center"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg> 編劇室深度拆解</h4>
+                                <p class="text-gray-300 text-sm leading-relaxed mb-3">
+                                    皮克斯最擅長的就是將「外部動作」與「內部成長」綁在一起。這場戲的絕妙之處在於它解決了整個故事的核心衝突。
+                                </p>
+                                <ul class="list-disc pl-5 text-gray-400 text-sm space-y-2">
+                                    <li><strong>A線（外在）與B線（內在）的交會：</strong> 胡迪的B故事（內在缺陷）是他嫉妒巴斯、不承認巴斯的價值。要解決A故事（追上卡車），胡迪<strong>必須</strong>放下驕傲，借助巴斯的力量（面罩聚光），甚至在空中承認巴斯是在「漂亮地墜落」。</li>
+                                    <li><strong>道具的情感化：</strong> 破壞狂阿薛的「火箭（死亡威脅）」，透過主角的合作，轉變成了「推進器（生存希望）」。物理上的起飛，象徵著角色關係的昇華。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Part 8: Interactive Exercise -->
+            <section id="part8" class="scroll-mt-10 bg-gray-900/80 rounded-2xl border-2 border-dashed border-gray-600 p-6 md:p-10 relative overflow-hidden shadow-2xl mt-24">
+                <div class="absolute top-0 right-0 bg-yellow-500 text-black font-bold px-4 py-1 rounded-bl-lg text-sm shadow-md">互動演練區</div>
+                <h2 class="text-3xl font-bold mb-6 text-white"><span class="text-cinematic-gold mr-3">08</span> 編劇室實戰：劇本醫生模擬器</h2>
+                <p class="mb-6 text-gray-300">看了這麼多大師案例，現在換你上場了。有一位新手編劇提交了以下這個「犯罪喜劇」的大綱片段，製片人看完覺得<strong>「太流水帳、衝突太弱」</strong>。</p>
+                
+                <!-- 原始劇本 -->
+                <div class="bg-black p-6 rounded-lg font-mono text-gray-300 mb-8 border border-gray-700 relative shadow-inner">
+                    <span class="absolute top-2 right-2 text-xs text-red-500 border border-red-500 px-2 py-1 rounded opacity-70">需要退稿重寫</span>
+                    <p class="mt-4"><strong class="text-white">A故事目標：</strong> 高中老師（主角）必須在明天期末考前，把被不良學生偷走的期末考卷找回來，否則他會被開除。</p>
+                    <p class="mt-4 text-gray-400 italic">新手編劇的寫法：<br>
+                    老師去了不良學生常去的網咖。然後老師找到了那個學生。然後老師開口要考卷。然後學生不給。然後老師威脅學生說要把他退學。然後學生害怕了，就把考卷還給老師。老師成功保住工作。</p>
+                </div>
+
+                <div class="space-y-10">
+                    <h3 class="text-2xl font-bold text-cinematic-gold border-b border-gray-700 pb-3">你的任務：重寫事件 <span class="text-sm font-normal text-gray-400 ml-2">(可填寫內容並匯出)</span></h3>
+                    
+                    <!-- Q1 -->
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg relative">
+                        <div class="absolute -left-3 -top-3 bg-gray-700 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div>
+                        <h4 class="font-bold text-lg mb-2 text-white">運用「但是 / 所以」與衝突升級</h4>
+                        <p class="text-gray-400 text-sm mb-4">請把上面的「然後」全部刪除。設計一個<strong>「突轉（Reversal）」</strong>，讓老師面臨比「被開除」更嚴重的危機。</p>
+                        <textarea id="student-ans1" rows="4" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-gray-200 focus:outline-none focus:border-cinematic-gold focus:ring-1 focus:ring-cinematic-gold mb-4 placeholder-gray-600" placeholder="請在此輸入你的改寫點子..."></textarea>
+                        <button onclick="toggleAnswer('ans1')" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm font-bold rounded transition-colors flex items-center">
+                            <span id="btn-icon-ans1" class="mr-2">👀</span> <span id="btn-text-ans1">查看編劇室解答示範</span>
+                        </button>
+                        <div id="ans1" class="hidden mt-4 p-5 bg-green-900/20 border-l-4 border-green-500 rounded text-green-100 font-mono text-sm leading-relaxed">
+                            老師去網咖找學生要考卷，<strong>【但是】</strong>學生告訴他考卷已經被當地黑幫收走。<strong>【所以】</strong>老師只好硬著頭皮跟學生潛入黑幫堂口偷考卷。<strong>【但是】</strong>他們偷到一半被黑幫老大發現了...
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg relative">
+                        <div class="absolute -left-3 -top-3 bg-gray-700 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div>
+                        <h4 class="font-bold text-lg mb-2 text-white">設計「A、B 故事線交織」</h4>
+                        <p class="text-gray-400 text-sm mb-4">假設老師的 B故事（內在課題）是「他是一個凡事只求自保的懦夫」。你要如何設計這個找考卷的過程，逼迫他面對自己的懦弱？</p>
+                        <textarea id="student-ans2" rows="4" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-gray-200 focus:outline-none focus:border-cinematic-gold focus:ring-1 focus:ring-cinematic-gold mb-4 placeholder-gray-600" placeholder="請在此輸入你的改寫點子..."></textarea>
+                        <button onclick="toggleAnswer('ans2')" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm font-bold rounded transition-colors flex items-center">
+                            <span id="btn-icon-ans2" class="mr-2">👀</span> <span id="btn-text-ans2">查看編劇室解答示範</span>
+                        </button>
+                        <div id="ans2" class="hidden mt-4 p-5 bg-green-900/20 border-l-4 border-green-500 rounded text-green-100 font-mono text-sm leading-relaxed">
+                            懦弱的老師原本想丟下學生自己逃跑，<strong>【但是】</strong>他發現黑幫買家竟然是他們學校的校長！原來校長長期販賣考題。這個突轉把原本單純的「偷竊案」升級成了「貪腐案」。
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-gray-800 p-6 rounded-xl border border-yellow-600/40 shadow-lg relative">
+                        <div class="absolute -left-3 -top-3 bg-yellow-600 text-black w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div>
+                        <h4 class="font-bold text-lg mb-2 text-yellow-400">給主角一個「兩難選擇 (高潮)」</h4>
+                        <p class="text-gray-400 text-sm mb-4">在最後的高潮，老師拿到了考卷。請設計一個情境，讓他面臨自保（保住工作但有悲慘後果）還是揭發（失去工作但完成成長）的兩難。</p>
+                        <textarea id="student-ans3" rows="4" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-gray-200 focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 mb-4 placeholder-gray-600" placeholder="請在此輸入你的改寫點子..."></textarea>
+                        <button onclick="toggleAnswer('ans3')" class="px-4 py-2 bg-yellow-600 hover:bg-yellow-500 text-black text-sm font-bold rounded transition-colors flex items-center">
+                            <span id="btn-icon-ans3" class="mr-2">🎬</span> <span id="btn-text-ans3">查看高潮解答示範</span>
+                        </button>
+                        <div id="ans3" class="hidden mt-4 p-5 bg-yellow-900/20 border-l-4 border-yellow-500 rounded text-yellow-100 font-mono text-sm leading-relaxed">
+                            校長私下威脅老師：「把考卷給我，我升你當主任；如果你揭發，我就把偷竊罪推給那個學生去坐牢。」<br><br>
+                            <strong>【選擇的時刻】：</strong> 老師要選擇「自保」還是「犧牲自己保護學生」？（主角選擇後者，完成內在成長並反擊！）
+                        </div>
+                    </div>
+
+                    <!-- 匯出按鈕區塊 -->
+                    <div class="mt-10 pt-8 border-t border-gray-700 text-center">
+                        <button onclick="exportToWord()" class="px-8 py-4 bg-cinematic-gold text-black font-bold text-lg rounded-xl shadow-[0_0_15px_rgba(251,191,36,0.5)] hover:bg-yellow-400 hover:shadow-[0_0_25px_rgba(251,191,36,0.8)] transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center mx-auto">
+                            <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            匯出我的改寫劇本 (Word 檔)
+                        </button>
+                        <p class="text-xs text-gray-500 mt-3">※ 檔案將直接在瀏覽器本地端生成下載，無需擔心隱私外洩。</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm py-8 border-t border-gray-800 mt-12 bg-black/50">
+            <p>劇本寫作是一門精密的建築學。移動一張事件卡片，往往就能拯救一整個劇本。</p>
+            <p class="mt-2 text-cinematic-gold opacity-80">祝你創作順利！</p>
+        </footer>
+    </main>
+
+    <!-- 互動 JavaScript -->
+    <script>
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            const btnText = document.getElementById('btn-text-' + id);
+            const btnIcon = document.getElementById('btn-icon-' + id);
+            
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                btnText.innerText = "隱藏解答";
+                btnIcon.innerText = "❌";
+                el.style.opacity = 0;
+                setTimeout(() => {
+                    el.style.transition = "opacity 0.5s ease";
+                    el.style.opacity = 1;
+                }, 10);
+            } else {
+                el.classList.add('hidden');
+                btnText.innerText = "查看編劇室解答示範";
+                if(id === 'ans3') btnText.innerText = "查看高潮解答示範";
+                btnIcon.innerText = id === 'ans3' ? "🎬" : "👀";
+            }
+        }
+
+        function exportToWord() {
+            const ans1 = document.getElementById('student-ans1').value.replace(/\n/g, '<br>');
+            const ans2 = document.getElementById('student-ans2').value.replace(/\n/g, '<br>');
+            const ans3 = document.getElementById('student-ans3').value.replace(/\n/g, '<br>');
+
+            if (!ans1 && !ans2 && !ans3) {
+                const confirmEmpty = confirm('你尚未在輸入框填寫任何內容，確定要匯出空白的檔案嗎？');
+                if(!confirmEmpty) return;
+            }
+
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>編劇室實戰練習</title></head><body>";
+            const footer = "</body></html>";
+
+            const content = `
+                <h1 style="color: #d97706; font-family: '微軟正黑體', sans-serif; border-bottom: 2px solid #d97706; padding-bottom: 10px;">編劇室實戰：劇本醫生模擬器 - 練習結果</h1>
+                
+                <p style="font-family: '微軟正黑體', sans-serif; color: #4b5563;">
+                    原始大綱：高中老師必須在明天期末考前，把被不良學生偷走的期末考卷找回來，否則他會被開除。
+                </p>
+
+                <h2 style="font-family: '微軟正黑體', sans-serif; margin-top: 30px; background-color: #f3f4f6; padding: 5px;">練習 1：運用「但是 / 所以」與衝突升級</h2>
+                <p style="font-family: '微軟正黑體', sans-serif;"><strong>我的改寫：</strong></p>
+                <div style="font-family: '微軟正黑體', sans-serif; background-color: #fdfdde; padding: 15px; border-left: 4px solid #ca8a04; min-height: 50px;">
+                    ${ans1 || '<span style="color: gray;">(尚未填寫)</span>'}
+                </div>
+
+                <h2 style="font-family: '微軟正黑體', sans-serif; margin-top: 30px; background-color: #f3f4f6; padding: 5px;">練習 2：設計「A、B 故事線交織」</h2>
+                <p style="font-family: '微軟正黑體', sans-serif;"><strong>我的改寫：</strong></p>
+                <div style="font-family: '微軟正黑體', sans-serif; background-color: #fdfdde; padding: 15px; border-left: 4px solid #ca8a04; min-height: 50px;">
+                    ${ans2 || '<span style="color: gray;">(尚未填寫)</span>'}
+                </div>
+
+                <h2 style="font-family: '微軟正黑體', sans-serif; margin-top: 30px; background-color: #f3f4f6; padding: 5px;">練習 3：給主角一個「兩難選擇 (高潮)」</h2>
+                <p style="font-family: '微軟正黑體', sans-serif;"><strong>我的改寫：</strong></p>
+                <div style="font-family: '微軟正黑體', sans-serif; background-color: #fdfdde; padding: 15px; border-left: 4px solid #ca8a04; min-height: 50px;">
+                    ${ans3 || '<span style="color: gray;">(尚未填寫)</span>'}
+                </div>
+            `;
+
+            const sourceHTML = header + content + footer;
+            const blob = new Blob(['\ufeff', sourceHTML], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = '我的改寫劇本_實戰練習.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
